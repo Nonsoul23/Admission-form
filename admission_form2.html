@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGC University - Admission Form</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #e6e6e6;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .page {
+            background-color: #ffffff;
+            width: 210mm; /* A4 width */
+            padding: 30px 40px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Header Styling */
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #1a4a8c;
+            padding-bottom: 15px;
+        }
+        .logo-area {
+            width: 120px;
+        }
+        .logo-area img {
+            width: 100%;
+            height: auto;
+        }
+        .title-area {
+            text-align: center;
+            flex: 1;
+            padding: 0 10px;
+        }
+        .title-area h1 {
+            color: #1a4a8c;
+            font-size: 26px;
+            margin: 0 0 5px 0;
+            letter-spacing: 1px;
+        }
+        .title-area h4 {
+            color: #444;
+            font-size: 12px;
+            margin: 0 0 10px 0;
+            font-style: italic;
+        }
+        .title-area h2 {
+            font-size: 18px;
+            color: #1a4a8c;
+            border-top: 1px solid #1a4a8c;
+            border-bottom: 1px solid #1a4a8c;
+            display: inline-block;
+            padding: 5px 20px;
+            margin: 0 0 5px 0;
+        }
+        .instruction {
+            font-size: 10px;
+            font-weight: bold;
+            color: #333;
+        }
+        .photo-box {
+            width: 110px;
+            height: 140px;
+            border: 1px solid #1a4a8c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 11px;
+            color: #555;
+            background-color: #f8f9fa;
+        }
+
+        /* Section Styling */
+        .section-container {
+            border: 1px solid #1a4a8c;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .section-title {
+            background-color: #1a4a8c;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 12px;
+        }
+        .section-body {
+            padding: 12px;
+            background-color: #fdfdfd;
+        }
+
+        /* Form Grid and Inputs */
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 30px;
+            row-gap: 10px;
+        }
+        .grid-3-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            column-gap: 20px;
+            row-gap: 10px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+        }
+        .input-group label {
+            font-size: 11px;
+            color: #222;
+            width: 110px; /* Exact alignment for labels */
+            font-weight: 600;
+        }
+        .input-group input[type="text"], 
+        .input-group input[type="email"], 
+        .input-group input[type="number"], 
+        .input-group input[type="date"], 
+        .input-group select {
+            flex: 1;
+            height: 24px;
+            border: 1px solid #b5c4df;
+            background-color: #f0f4f8; /* Light blue/grey tint like original */
+            border-radius: 2px;
+            padding: 0 5px;
+            font-size: 11px;
+            outline: none;
+        }
+        .input-group.full-width {
+            margin-bottom: 10px;
+        }
+        
+        /* Radio Buttons */
+        .radio-group {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            gap: 10px;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px;
+        }
+        th, td {
+            border: 1px solid #1a4a8c;
+            padding: 6px;
+            text-align: center;
+        }
+        th {
+            background-color: #dbe5f1; /* Table header color */
+            color: #1a4a8c;
+        }
+        td input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            outline: none;
+            font-size: 11px;
+        }
+
+        /* Buttons */
+        .footer-buttons {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .btn {
+            padding: 8px 30px;
+            font-size: 13px;
+            font-weight: bold;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 0 10px;
+        }
+        .btn-submit { background-color: #1a4a8c; color: white; }
+        .btn-reset { background-color: #e0e0e0; color: #333; }
+    </style>
+</head>
+<body>
+
+<div class="page" >
+    <div class="header-wrapper">
+        <div class="logo-area">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGdXIHcG1V8_Ith2llvrRLey3zvk3c44auYA&s" alt="CGC Logo" height="800px" width="700px">
+        </div>
+        <div class="title-area">
+            <h1>CGC UNIVERSITY</h1>
+            <h4>— Shaping Tomorrow, Today —</h4>
+            <h2>ADMISSION FORM</h2>
+            <div class="instruction">( Please fill the form in BLOCK LETTERS )</div>
+        </div>
+        <div class="photo-box">Paste<br>Photograph<br>Here</div>
+    </div>
+
+    <form action="#" method="POST">
+        <div class="section-container">
+            <div class="section-title">1. PERSONAL INFORMATION</div>
+            <div class="section-body grid-2-col">
+                <div class="input-group"><label>Full Name :</label><input type="text" name="fullName"></div>
+                <div class="input-group"><label>Email ID :</label><input type="email" name="email"></div>
+                
+                <div class="input-group"><label>Father's Name :</label><input type="text" name="fatherName"></div>
+                <div class="input-group"><label>Mobile No. :</label><input type="number" name="mobile"></div>
+                
+                <div class="input-group"><label>Mother's Name :</label><input type="text" name="motherName"></div>
+                <div class="input-group"><label>Alternate No. :</label><input type="number" name="altMobile"></div>
+                
+                <div class="input-group"><label>Date of Birth :</label><input type="date" name="dob"></div>
+                <div class="input-group"><label>Aadhaar No. :</label><input type="text" name="aadhaar"></div>
+                
+                <div class="input-group">
+                    <label>Gender :</label>
+                    <div class="radio-group">
+                        <input type="radio" name="gender" value="Male"> Male
+                        <input type="radio" name="gender" value="Female"> Female
+                        <input type="radio" name="gender" value="Other"> Other
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Category :</label>
+                    <select name="category">
+                        <option value="General">General</option>
+                        <option value="OBC">OBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                    </select>
+                </div>
+                
+                <div class="input-group"><label>Nationality :</label><input type="text" name="nationality"></div>
+                <div class="input-group">
+                    <label>Blood Group :</label>
+                    <select name="bloodGroup">
+                        <option value="Select">Select</option>
+                        <option value="A+">A+</option><option value="B+">B+</option><option value="O+">O+</option>
+                    </select>
+                </div>
+                
+                <div class="input-group"><label>Religion :</label><input type="text" name="religion"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">2. ACADEMIC DETAILS</div>
+            <div class="section-body" style="padding: 10px;">
+                <table>
+                    <tr>
+                        <th style="width: 20%;">Examination</th>
+                        <th style="width: 40%;">Board / University</th>
+                        <th style="width: 20%;">Year of Passing</th>
+                        <th style="width: 20%;">Percentage / CGPA</th>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; font-weight: bold;">10th / SSC</td>
+                        <td><input type="text" name="board10"></td>
+                        <td><input type="text" name="year10"></td>
+                        <td><input type="text" name="perc10"></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; font-weight: bold;">12th / HSC</td>
+                        <td><input type="text" name="board12"></td>
+                        <td><input type="text" name="year12"></td>
+                        <td><input type="text" name="perc12"></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; font-weight: bold;">Graduation</td>
+                        <td><input type="text" name="boardUG"></td>
+                        <td><input type="text" name="yearUG"></td>
+                        <td><input type="text" name="percUG"></td>
+                    </tr>
+                    <tr>
+                        <td style="text-align: left; font-weight: bold;">Other (If any)</td>
+                        <td><input type="text" name="boardOther"></td>
+                        <td><input type="text" name="yearOther"></td>
+                        <td><input type="text" name="percOther"></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">3. COURSE DETAILS</div>
+            <div class="section-body grid-2-col">
+                <div class="input-group">
+                    <label>Course Applying For :</label>
+                    <select name="course">
+                        <option value="Select Course">Select Course</option>
+                        <option value="B.Tech">B.Tech</option>
+                        <option value="MBA">MBA</option>
+                    </select>
+                </div>
+                <div class="input-group"><label>Specialization (if any):</label><input type="text" name="specialization"></div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">4. ADDRESS DETAILS</div>
+            <div class="section-body">
+                <div class="input-group full-width"><label>Address Line 1 :</label><input type="text" name="add1"></div>
+                <div class="input-group full-width"><label>Address Line 2 :</label><input type="text" name="add2"></div>
+                <div class="grid-3-col">
+                    <div class="input-group"><label style="width: 50px;">City :</label><input type="text" name="city"></div>
+                    <div class="input-group"><label style="width: 50px;">State :</label><input type="text" name="state"></div>
+                    <div class="input-group"><label style="width: 60px;">Pin Code :</label><input type="text" name="pin"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-container">
+            <div class="section-title">5. DECLARATION</div>
+            <div class="section-body">
+                <div style="font-size: 11px; margin-bottom: 15px; display: flex; align-items: flex-start; gap: 8px;">
+                    <input type="checkbox" id="declare" style="margin: 0;">
+                    <label for="declare">I hereby declare that all the above information is true and correct to the best of my knowledge.</label>
+                </div>
+                <div class="grid-2-col">
+                    <div class="input-group"><label>Date :</label><input type="date" name="decDate"></div>
+                    <div class="input-group"><label>Signature of Applicant :</label><input type="text" disabled style="background-color: transparent; border: none; border-bottom: 1px dotted #000; border-radius: 0;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-buttons">
+            <button type="submit" class="btn btn-submit">SUBMIT FORM</button>
+            <button type="reset" class="btn btn-reset">RESET</button>
+        </div>
+    </form>
+</div>
+
+</body>
+</html>
